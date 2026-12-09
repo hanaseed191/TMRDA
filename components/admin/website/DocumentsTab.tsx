@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Download, FileText, Pencil, Plus, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
+import Pagination from '@/components/public/Pagination';
 import {
   Badge,
   Button,
@@ -49,6 +50,13 @@ export default function DocumentsTab({
   const [editing, setEditing] = useState<Partial<SiteDocument> | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  const paginated = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return items.slice(start, start + pageSize);
+  }, [items, page, pageSize]);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -149,7 +157,7 @@ export default function DocumentsTab({
               </TR>
             </THead>
             <tbody>
-              {items.map((d) => (
+              {paginated.map((d) => (
                 <TR key={d.id}>
                   <TD>
                     <div className="flex items-center gap-3">
@@ -199,6 +207,16 @@ export default function DocumentsTab({
           </Table>
         </Card>
       )}
+
+      <Pagination
+        totalItems={items.length}
+        page={page}
+        pageSize={pageSize}
+        pageSizeOptions={[10, 20, 50]}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        unit="เอกสาร"
+      />
 
       <Dialog
         open={!!editing}

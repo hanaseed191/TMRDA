@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Building2, ExternalLink, Handshake, Search } from 'lucide-react';
 import SiteShell from '@/components/public/SiteShell';
 import MouMarquee from '@/components/public/MouMarquee';
+import Pagination from '@/components/public/Pagination';
 import { Badge, ButtonLink, EmptyState, Input } from '@/components/ui';
 import { siteMou } from '@/lib/site-api';
 import { DEFAULT_MOU_PARTNERS } from '@/lib/site-defaults';
@@ -20,6 +21,12 @@ export default function MouPage() {
   const [partners, setPartners] = useState<SiteMouPartner[]>(DEFAULT_MOU_PARTNERS);
   const [category, setCategory] = useState<'all' | MouCategory>('all');
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(12);
+
+  useEffect(() => {
+    setPage(1);
+  }, [category, query]);
 
   useEffect(() => {
     siteMou
@@ -36,6 +43,11 @@ export default function MouPage() {
       return m.name.toLowerCase().includes(q) || (m.description || '').toLowerCase().includes(q);
     });
   }, [partners, category, query]);
+
+  const paginated = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page, pageSize]);
 
   return (
     <SiteShell>
@@ -92,8 +104,9 @@ export default function MouPage() {
             />
           </div>
         ) : (
+          <>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {filtered.map((m) => (
+            {paginated.map((m) => (
               <div
                 key={m.id}
                 className="card group flex flex-col justify-between p-5 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift"
@@ -139,6 +152,17 @@ export default function MouPage() {
               </div>
             ))}
           </div>
+          <Pagination
+            totalItems={filtered.length}
+            page={page}
+            pageSize={pageSize}
+            pageSizeOptions={[8, 12, 24, 48]}
+            onPageChange={setPage}
+            onPageSizeChange={setPageSize}
+            unit="องค์กร"
+            className="mt-8"
+          />
+          </>
         )}
 
         {/* CTA Banner for Companies */}

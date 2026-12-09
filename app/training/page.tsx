@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import SiteShell from '@/components/public/SiteShell';
+import Pagination from '@/components/public/Pagination';
 import { Badge, ButtonLink, EmptyState, Input } from '@/components/ui';
 import { courses as coursesApi } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -30,7 +31,13 @@ export default function TrainingPage() {
   );
   const [query, setQuery] = useState('');
   const [branch, setBranch] = useState('all');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(9);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, branch]);
 
   useEffect(() => {
     Promise.all([
@@ -63,6 +70,11 @@ export default function TrainingPage() {
       );
     });
   }, [courseList, query, branch]);
+
+  const paginatedCourses = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return filteredCourses.slice(start, start + pageSize);
+  }, [filteredCourses, page, pageSize]);
 
   return (
     <SiteShell>
@@ -157,8 +169,9 @@ export default function TrainingPage() {
               />
             </div>
           ) : (
+            <>
             <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {filteredCourses.map((c) => (
+              {paginatedCourses.map((c) => (
                 <article
                   key={c.id}
                   className="card group flex flex-col justify-between p-6 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift"
@@ -217,6 +230,17 @@ export default function TrainingPage() {
                 </article>
               ))}
             </div>
+            <Pagination
+              totalItems={filteredCourses.length}
+              page={page}
+              pageSize={pageSize}
+              pageSizeOptions={[6, 9, 18, 36]}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+              unit="หลักสูตร"
+              className="mt-6"
+            />
+            </>
           )}
         </section>
 

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowRight, Calendar, Newspaper, Search, UserRound } from 'lucide-react';
 import SiteShell from '@/components/public/SiteShell';
+import Pagination from '@/components/public/Pagination';
 import { Badge, EmptyState, Input } from '@/components/ui';
 import { thaiDate } from '@/lib/format';
 import { sitePosts } from '@/lib/site-api';
@@ -26,6 +27,12 @@ function BlogContent() {
     TABS.some((t) => t.key === initialCat) ? initialCat : 'all'
   );
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(9);
+
+  useEffect(() => {
+    setPage(1);
+  }, [category, query]);
 
   useEffect(() => {
     sitePosts
@@ -46,6 +53,11 @@ function BlogContent() {
       );
     });
   }, [posts, category, query]);
+
+  const paginated = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page, pageSize]);
 
   return (
     <SiteShell>
@@ -101,8 +113,9 @@ function BlogContent() {
             />
           </div>
         ) : (
+          <>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((post) => (
+            {paginated.map((post) => (
               <Link
                 key={post.id}
                 href={`/blog/${encodeURIComponent(post.slug)}`}
@@ -155,6 +168,17 @@ function BlogContent() {
               </Link>
             ))}
           </div>
+          <Pagination
+            totalItems={filtered.length}
+            page={page}
+            pageSize={pageSize}
+            pageSizeOptions={[6, 9, 18, 36]}
+            onPageChange={setPage}
+            onPageSizeChange={setPageSize}
+            unit="บทความ"
+            className="mt-8"
+          />
+          </>
         )}
       </div>
     </SiteShell>

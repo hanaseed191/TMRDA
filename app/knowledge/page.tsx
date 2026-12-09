@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import SiteShell from '@/components/public/SiteShell';
+import Pagination from '@/components/public/Pagination';
 import { Badge, Button, EmptyState, Input } from '@/components/ui';
 import { thaiDate } from '@/lib/format';
 import { siteDocs } from '@/lib/site-api';
@@ -29,7 +30,13 @@ function KnowledgeContent() {
     CATEGORIES.includes(initialCat) ? initialCat : 'all'
   );
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [previewDoc, setPreviewDoc] = useState<SiteDocument | null>(null);
+
+  useEffect(() => {
+    setPage(1);
+  }, [category, query]);
 
   useEffect(() => {
     siteDocs
@@ -56,6 +63,11 @@ function KnowledgeContent() {
       );
     });
   }, [docs, category, query]);
+
+  const paginated = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page, pageSize]);
 
   const handleDownload = (doc: SiteDocument) => {
     siteDocs.trackDownload(doc.id);
@@ -156,7 +168,7 @@ function KnowledgeContent() {
           </div>
         ) : (
           <div className="mt-6 space-y-3">
-            {filtered.map((doc) => {
+            {paginated.map((doc) => {
               const meta = DOC_CATEGORY_META[doc.category] || DOC_CATEGORY_META.other;
               const isPdf =
                 (doc.file_type || '').toUpperCase() === 'PDF' || doc.file_url.toLowerCase().endsWith('.pdf');
@@ -227,6 +239,17 @@ function KnowledgeContent() {
                 </div>
               );
             })}
+
+            <Pagination
+              totalItems={filtered.length}
+              page={page}
+              pageSize={pageSize}
+              pageSizeOptions={[10, 20, 50, 100]}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+              unit="เอกสาร"
+              className="mt-6"
+            />
           </div>
         )}
       </div>
