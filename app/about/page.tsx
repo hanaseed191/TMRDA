@@ -31,21 +31,20 @@ export default function AboutPage() {
 
   return (
     <SiteShell profile={profile}>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-950 py-14 text-white">
-        <div className="bg-dots-dark pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-[340px] w-[340px] rounded-full bg-brand-600/20 blur-[100px]" />
-        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="eyebrow !text-brand-400">INSTITUTION PROFILE</div>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight !text-white sm:text-4xl">
-            ข้อมูลเกี่ยวกับสถานศึกษาและศูนย์ทดสอบ
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-ink-300 sm:text-base">
-            {profile.site_subtitle}
-          </p>
+      {/* Header */}
+      <section className="border-b border-zinc-200/80 bg-surface py-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="border-l-4 border-brand-600 pl-4">
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              ข้อมูลเกี่ยวกับสถานศึกษาและศูนย์ทดสอบ
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-zinc-500 sm:text-base">
+              {profile.site_subtitle}
+            </p>
+          </div>
 
           {/* Quick Jump Pills */}
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             {[
               { href: '#center', label: 'เกี่ยวกับศูนย์ทดสอบ', icon: ShieldCheck },
               { href: '#institution', label: 'ข้อมูลสถานศึกษา', icon: Building2 },
@@ -54,9 +53,9 @@ export default function AboutPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white transition hover:bg-white/15"
+                className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-canvas px-3.5 py-2 text-xs font-medium text-zinc-700 transition hover:border-brand-300 hover:text-brand-700"
               >
-                <item.icon className="h-3.5 w-3.5 text-brand-400" />
+                <item.icon className="h-3.5 w-3.5 text-brand-600" />
                 {item.label}
               </a>
             ))}
@@ -64,7 +63,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1280px] space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-10 sm:px-6 lg:px-10">
         {/* 1. เกี่ยวกับศูนย์ทดสอบ */}
         <section id="center" className="scroll-mt-24">
           <Card className="overflow-hidden">
@@ -113,9 +112,8 @@ export default function AboutPage() {
 
         {/* 2. ข้อมูลสถานศึกษา */}
         <section id="institution" className="scroll-mt-24 space-y-6">
-          <div>
-            <div className="eyebrow !text-brand-600">GENERAL INFORMATION</div>
-            <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight">
+          <div className="border-l-4 border-brand-600 pl-3.5">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
               ข้อมูลสถานศึกษา · {profile.institution_name}
             </h2>
           </div>
@@ -216,9 +214,8 @@ export default function AboutPage() {
 
         {/* 3. ประวัติการจัดการศึกษา (Timeline) */}
         <section id="history" className="scroll-mt-24 space-y-6">
-          <div>
-            <div className="eyebrow !text-brand-600">EDUCATION HISTORY TIMELINE</div>
-            <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight">
+          <div className="border-l-4 border-brand-600 pl-3.5">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
               ประวัติการจัดการศึกษา
             </h2>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-zinc-600 sm:text-[0.9375rem]">

@@ -66,22 +66,21 @@ export default function TrainingPage() {
 
   return (
     <SiteShell>
-      {/* Header Banner */}
-      <section className="relative overflow-hidden bg-ink-950 py-14 text-white">
-        <div className="bg-dots-dark pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-brand-600/20 blur-[100px]" />
-        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="eyebrow !text-brand-400">TRAINING &amp; SKILL TESTING</div>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight !text-white sm:text-4xl">
-            หัวข้ออบรมและตารางฝึกอบรม
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-ink-300 sm:text-base">
-            หลักสูตรฝึกอบรมและทดสอบมาตรฐานฝีมือแรงงานที่เปิดรับสมัครผ่านระบบ TMRDA พร้อมข่าวสารกิจกรรมการฝึกอบรมของศูนย์สอบ
-          </p>
+      {/* Header */}
+      <section className="border-b border-zinc-200/80 bg-surface py-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="border-l-4 border-brand-600 pl-4">
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              หัวข้ออบรมและตารางฝึกอบรม
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-zinc-500 sm:text-base">
+              หลักสูตรฝึกอบรมและทดสอบมาตรฐานฝีมือแรงงานที่เปิดรับสมัครผ่านระบบ TMRDA พร้อมข่าวกิจกรรมการฝึกอบรมของศูนย์สอบ
+            </p>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1280px] space-y-14 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-10 sm:px-6 lg:px-10">
         {/* Live Courses from DB */}
         <section>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -224,9 +223,8 @@ export default function TrainingPage() {
         {/* Training Blog / Highlights */}
         <section className="border-t border-zinc-200/70 pt-12">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <div className="eyebrow !text-brand-600">TRAINING HIGHLIGHTS</div>
-              <h2 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
+            <div className="border-l-4 border-brand-600 pl-3.5">
+              <h2 className="font-display text-xl font-semibold sm:text-2xl">
                 ข่าวสารและโครงการฝึกอบรม ({trainingPosts.length})
               </h2>
             </div>

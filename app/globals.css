@@ -211,6 +211,27 @@
     background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
     background-size: 18px 18px;
   }
+
+  /* Smooth left-to-right marquee for MOU partner logos */
+  @keyframes marquee-ltr {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+      transform: translate3d(0%, 0, 0);
+    }
+  }
+
+  .animate-marquee-ltr {
+    display: flex;
+    width: max-content;
+    animation: marquee-ltr 36s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-wrap:hover .animate-marquee-ltr {
+    animation-play-state: paused;
+  }
 }
 
 /* Printing: only the element marked .print-area is printed */

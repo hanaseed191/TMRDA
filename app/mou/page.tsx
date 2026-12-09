@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Building2, ExternalLink, Handshake, Search } from 'lucide-react';
 import SiteShell from '@/components/public/SiteShell';
+import MouMarquee from '@/components/public/MouMarquee';
 import { Badge, ButtonLink, EmptyState, Input } from '@/components/ui';
 import { siteMou } from '@/lib/site-api';
 import { DEFAULT_MOU_PARTNERS } from '@/lib/site-defaults';
@@ -38,21 +39,23 @@ export default function MouPage() {
 
   return (
     <SiteShell>
-      <section className="relative overflow-hidden bg-ink-950 py-14 text-white">
-        <div className="bg-dots-dark pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-brand-600/20 blur-[100px]" />
-        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="eyebrow !text-brand-400">MOU TRAINING &amp; COMPANY</div>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight !text-white sm:text-4xl">
-            เครือข่ายความร่วมมือ MOU และสถานประกอบการ
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-ink-300 sm:text-base">
-            สถานประกอบการ หน่วยงานภาครัฐ และสถาบันการศึกษาที่ร่วมลงนามความร่วมมือ (MOU) ด้านการฝึกอบรม ทวิภาคี และการทดสอบมาตรฐานฝีมือแรงงาน
-          </p>
+      <section className="border-b border-zinc-200/80 bg-surface py-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="border-l-4 border-brand-600 pl-4">
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              MOU Training &amp; Company
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-zinc-500 sm:text-base">
+              สถานประกอบการ หน่วยงานภาครัฐ และสถาบันการศึกษาที่ร่วมลงนามความร่วมมือ (MOU) ด้านการฝึกอบรม ทวิภาคี และการทดสอบมาตรฐานฝีมือแรงงาน
+            </p>
+          </div>
+        </div>
+        <div className="mt-6">
+          <MouMarquee partners={partners} />
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap gap-2">
             {TABS.map((t) => (
@@ -139,11 +142,10 @@ export default function MouPage() {
         )}
 
         {/* CTA Banner for Companies */}
-        <div className="mt-14 overflow-hidden rounded-2xl border border-zinc-200 bg-surface p-6 shadow-card sm:p-8">
+        <div className="mt-12 overflow-hidden rounded-2xl border border-zinc-200 bg-surface p-6 shadow-card sm:p-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <div className="eyebrow !text-brand-600">PARTNER WITH TMRDA</div>
-              <h3 className="mt-1 font-display text-xl font-semibold">
+              <h3 className="font-display text-lg font-semibold sm:text-xl">
                 สถานประกอบการที่สนใจจัดอบรมหรือทำความร่วมมือ MOU
               </h3>
               <p className="mt-1 text-sm text-zinc-500">

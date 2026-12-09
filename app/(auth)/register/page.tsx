@@ -231,8 +231,8 @@ export default function RegisterPage() {
   return (
     <div className="min-h-dvh bg-canvas">
       <header className="sticky top-0 z-30 border-b border-zinc-200/70 bg-surface/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link href="/login">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/">
             <Brand subtitle={false} />
           </Link>
           <div className="flex items-center gap-3">
@@ -250,7 +250,7 @@ export default function RegisterPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="mb-8 animate-fade-up text-center">
           <div className="eyebrow">สมัครสมาชิก · ขั้นตอน {step + 1} จาก {STEPS.length}</div>
           <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">{STEPS[step].title}</h1>

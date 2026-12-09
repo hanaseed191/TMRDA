@@ -16,7 +16,7 @@ create table if not exists site_covers (
   title text not null,
   subtitle text not null default '',
   badge text not null default '',
-  cta_label text not null default 'สมัครหลักสูตร',
+  cta_label text not null default 'ดูหัวข้ออบรม',
   cta_href text not null default '/training',
   image_url text not null default '',
   sort_order int not null default 0,
@@ -69,7 +69,29 @@ create table if not exists site_documents (
   created_at timestamptz not null default now()
 );
 
--- Public read/write grants consistent with existing TMRDA anon client architecture
+-- Row Level Security policies (matches 001_tmrda_v2.sql app table convention)
+alter table site_settings enable row level security;
+alter table site_covers enable row level security;
+alter table site_posts enable row level security;
+alter table site_mou_partners enable row level security;
+alter table site_documents enable row level security;
+
+do $$
+declare
+  t text;
+  p record;
+begin
+  foreach t in array array['site_settings','site_covers','site_posts','site_mou_partners','site_documents'] loop
+    for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop
+      execute format('drop policy if exists %I on %I', p.policyname, t);
+    end loop;
+    execute format('create policy "tmrda_select" on %I for select using (true)', t);
+    execute format('create policy "tmrda_insert" on %I for insert with check (true)', t);
+    execute format('create policy "tmrda_update" on %I for update using (true) with check (true)', t);
+    execute format('create policy "tmrda_delete" on %I for delete using (true)', t);
+  end loop;
+end $$;
+
 grant select, insert, update, delete on site_settings, site_covers, site_posts, site_mou_partners, site_documents to anon, authenticated;
 grant usage, select on sequence site_covers_id_seq, site_posts_id_seq, site_mou_partners_id_seq, site_documents_id_seq to anon, authenticated;
 
@@ -84,5 +106,12 @@ grant execute on function tmrda_increment_doc_download(int) to anon, authenticat
 insert into storage.buckets (id, name, public)
 values ('documents', 'documents', true)
 on conflict (id) do update set public = true;
+
+drop policy if exists "tmrda_documents_read" on storage.objects;
+drop policy if exists "tmrda_documents_insert" on storage.objects;
+drop policy if exists "tmrda_documents_update" on storage.objects;
+create policy "tmrda_documents_read" on storage.objects for select using (bucket_id = 'documents');
+create policy "tmrda_documents_insert" on storage.objects for insert with check (bucket_id = 'documents');
+create policy "tmrda_documents_update" on storage.objects for update using (bucket_id = 'documents');
 
 notify pgrst, 'reload schema';

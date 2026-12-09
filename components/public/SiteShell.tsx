@@ -34,7 +34,7 @@ import type { InstitutionProfile } from '@/lib/site-types';
 const PRIMARY_NAV = [
   { label: 'หน้าแรก', href: '/', exact: true },
   { label: 'หัวข้ออบรม', href: '/training' },
-  { label: 'บทความ / ข่าวสาร', href: '/blog' },
+  { label: 'ข่าวสาร', href: '/blog' },
   { label: 'MOU', href: '/mou' },
   { label: 'คลังความรู้', href: '/knowledge' },
 ];
@@ -109,7 +109,7 @@ export default function SiteShell({
     <div className="flex min-h-dvh flex-col bg-canvas">
       {/* Top accent strip */}
       <div className="hidden border-b border-white/[0.06] bg-ink-950 text-xs text-ink-300 lg:block">
-        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between px-6 lg:px-8">
+        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 lg:px-10">
           <div className="flex items-center gap-5">
             <span className="inline-flex items-center gap-1.5 text-ink-400">
               <MapPin className="h-3.5 w-3.5 text-brand-400" />
@@ -140,14 +140,14 @@ export default function SiteShell({
       </div>
 
       {/* Main sticky navigation */}
-      <header className="sticky top-0 z-40 border-b border-zinc-200/75 bg-surface/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-zinc-200/75 bg-surface/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <Link href="/" className="shrink-0 rounded-xl focus-visible:outline-none">
-            <Brand />
+            <Brand subtitle={false} />
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="เมนูหลัก">
+          {/* Desktop nav — strictly single-line */}
+          <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="เมนูหลัก">
             {PRIMARY_NAV.map((item) => {
               const active = navActive(pathname, item.href, item.exact);
               return (
@@ -155,7 +155,7 @@ export default function SiteShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'rounded-xl px-3.5 py-2 text-sm font-medium transition',
+                    'whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition',
                     active
                       ? 'bg-brand-50 text-brand-700'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
@@ -172,30 +172,30 @@ export default function SiteShell({
                 type="button"
                 onClick={() => setAboutOpen((v) => !v)}
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-medium transition',
+                  'inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition',
                   aboutActive || aboutOpen
                     ? 'bg-brand-50 text-brand-700'
                     : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
                 )}
                 aria-expanded={aboutOpen}
               >
-                ข้อมูลสถานศึกษา
-                <ChevronDown className={cn('h-4 w-4 transition-transform', aboutOpen && 'rotate-180')} />
+                สถานศึกษา
+                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', aboutOpen && 'rotate-180')} />
               </button>
               {aboutOpen && (
-                <div className="absolute left-0 top-12 w-80 animate-scale-in rounded-2xl border border-zinc-200 bg-surface p-2 shadow-pop">
+                <div className="absolute left-0 top-12 w-72 animate-scale-in rounded-xl border border-zinc-200 bg-surface p-1.5 shadow-pop">
                   {ABOUT_SUB.map((s) => (
                     <Link
                       key={s.href}
                       href={s.href}
                       onClick={() => setAboutOpen(false)}
-                      className="flex items-start gap-3 rounded-xl p-3 transition hover:bg-zinc-50"
+                      className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-zinc-50"
                     >
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
                         <s.icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold text-zinc-900">{s.label}</span>
+                        <span className="block text-sm font-medium text-zinc-900">{s.label}</span>
                         <span className="mt-0.5 block text-xs leading-relaxed text-zinc-500">{s.desc}</span>
                       </span>
                     </Link>
@@ -207,7 +207,7 @@ export default function SiteShell({
             <Link
               href="/contact"
               className={cn(
-                'rounded-xl px-3.5 py-2 text-sm font-medium transition',
+                'whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition',
                 pathname === '/contact'
                   ? 'bg-brand-50 text-brand-700'
                   : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
@@ -218,7 +218,7 @@ export default function SiteShell({
           </nav>
 
           {/* Right actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
             {ready && user ? (
               <div className="hidden items-center gap-2 sm:flex">
@@ -341,11 +341,8 @@ export default function SiteShell({
       <main className="flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink-950 text-ink-300">
-        <div className="bg-dots-dark pointer-events-none absolute inset-0 opacity-70" />
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[380px] w-[380px] rounded-full bg-brand-600/15 blur-[120px]" />
-
-        <div className="relative mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
+      <footer className="border-t border-white/[0.06] bg-ink-950 text-ink-300">
+        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
             {/* Brand column */}
             <div className="space-y-4">

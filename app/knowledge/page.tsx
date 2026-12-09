@@ -67,21 +67,20 @@ function KnowledgeContent() {
   return (
     <SiteShell>
       {/* Header */}
-      <section className="relative overflow-hidden bg-ink-950 py-14 text-white">
-        <div className="bg-dots-dark pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -left-24 -top-24 h-[320px] w-[320px] rounded-full bg-brand-600/20 blur-[100px]" />
-        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="eyebrow !text-brand-400">KNOWLEDGE BASE &amp; PDF DOWNLOADS</div>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight !text-white sm:text-4xl">
-            คลังความรู้และศูนย์ดาวน์โหลดเอกสาร PDF
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-ink-300 sm:text-base">
-            รวมเอกสาร คู่มือการสอบ มาตรฐานฝีมือแรงงาน แบบฟอร์ม และหลักสูตรสำหรับดาวน์โหลดฟรี แยกตามหมวดหมู่ชัดเจน
-          </p>
+      <section className="border-b border-zinc-200/80 bg-surface py-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="border-l-4 border-brand-600 pl-4">
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              คลังความรู้และศูนย์ดาวน์โหลดเอกสาร PDF
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-zinc-500 sm:text-base">
+              รวมเอกสาร คู่มือการสอบ มาตรฐานฝีมือแรงงาน แบบฟอร์ม และหลักสูตรสำหรับดาวน์โหลดฟรี แยกตามหมวดหมู่ชัดเจน
+            </p>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
         {/* 3 Core Category Pillar Cards (from WordPress) */}
         <div className="grid gap-4 md:grid-cols-3">
           {(['competency', 'dsd', 'btech'] as DocCategory[]).map((cat) => {
