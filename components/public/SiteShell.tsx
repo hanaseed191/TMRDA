@@ -104,6 +104,7 @@ export default function SiteShell({
   }, []);
 
   const aboutActive = pathname === '/about';
+  const brandLogo = !profile.logo_url || profile.logo_url === '/site/logo.jpg' ? '/logo.jpeg' : profile.logo_url;
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
@@ -143,7 +144,7 @@ export default function SiteShell({
       <header className="sticky top-0 z-40 border-b border-zinc-200/75 bg-surface/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <Link href="/" className="shrink-0 rounded-xl focus-visible:outline-none">
-            <Brand subtitle={false} />
+            <Brand subtitle={false} logoSrc={brandLogo} />
           </Link>
 
           {/* Desktop nav — strictly single-line */}
@@ -349,12 +350,12 @@ export default function SiteShell({
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={profile.logo_url || '/site/logo.jpg'}
+                  src={brandLogo}
                   alt={profile.site_name}
-                  className="h-11 w-11 rounded-xl border border-white/10 bg-white object-cover p-0.5"
+                  className="h-11 w-11 rounded-xl border border-white/10 bg-white object-contain p-0.5"
                 />
                 <div>
-                  <div className="font-display text-lg font-semibold text-white">{profile.site_name}</div>
+                  <div className="font-display text-lg font-bold text-brand-400">{profile.site_name}</div>
                   <div className="text-xs text-ink-400">{profile.institution_name}</div>
                 </div>
               </div>

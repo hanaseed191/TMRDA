@@ -1,31 +1,54 @@
-import { ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({
+  className,
+  dark,
+  src = '/logo.jpeg',
+}: {
+  className?: string;
+  dark?: boolean;
+  src?: string;
+}) {
   return (
     <span
       className={cn(
-        'relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_16px_-6px_rgb(220_38_38/0.7)]',
+        'relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 shadow-card ring-1',
+        dark ? 'ring-white/15' : 'ring-zinc-200/80',
         className
       )}
     >
-      <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.35),transparent_60%)]" />
-      <ShieldCheck className="relative h-[18px] w-[18px]" strokeWidth={2.2} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="TMRDA Logo" className="h-full w-full object-contain" />
     </span>
   );
 }
 
-export function Brand({ dark, subtitle = true, className }: { dark?: boolean; subtitle?: boolean; className?: string }) {
+export function Brand({
+  dark,
+  subtitle = true,
+  className,
+  logoSrc,
+}: {
+  dark?: boolean;
+  subtitle?: boolean;
+  className?: string;
+  logoSrc?: string;
+}) {
   return (
     <span className={cn('flex items-center gap-2.5', className)}>
-      <BrandMark />
+      <BrandMark dark={dark} src={logoSrc || '/logo.jpeg'} />
       <span className="leading-none">
-        <span className={cn('block font-display text-[1.0625rem] font-semibold tracking-tight', dark ? 'text-white' : 'text-zinc-950')}>
+        <span
+          className={cn(
+            'block font-display text-[1.125rem] font-bold tracking-tight',
+            dark ? 'text-brand-400' : 'text-brand-600'
+          )}
+        >
           TMRDA
         </span>
         {subtitle && (
           <span className={cn('mt-1 block text-[0.6875rem]', dark ? 'text-zinc-400' : 'text-zinc-500')}>
-            Training & Skill Standard Platform
+            Training &amp; Skill Standard Platform
           </span>
         )}
       </span>

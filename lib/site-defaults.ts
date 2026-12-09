@@ -16,7 +16,7 @@ export const DEFAULT_INSTITUTION_PROFILE: InstitutionProfile = {
   site_subtitle: 'ศูนย์ฝึกอบรมและทดสอบมาตรฐานฝีมือแรงงาน · วิทยาลัยเทคนิคสมุทรสาคร',
   hero_tagline:
     'ยกระดับทักษะช่างและกำลังคนอาชีวศึกษาสู่มาตรฐานอุตสาหกรรม ครบวงจรตั้งแต่การฝึกอบรม สอบภาคทฤษฎี ประเมินภาคปฏิบัติ จนถึงรับรองใบประกาศนียบัตร',
-  logo_url: '/site/logo.jpg',
+  logo_url: '/logo.jpeg',
   campus_image_url: '/site/campus.jpg',
   about_center_title: 'ศูนย์ทดสอบมาตรฐานฝีมือแรงงาน วิทยาลัยเทคนิคสมุทรสาคร',
   about_center_body:
