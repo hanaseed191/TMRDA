@@ -201,29 +201,9 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* 3. MOU Training & Company — Left-to-Right Running Logo Marquee */}
-      <section className="border-y border-zinc-200/80 bg-surface py-12 lg:py-14">
+      {/* 3. ข่าวประชาสัมพันธ์และบทความ */}
+      <section className="border-y border-zinc-200/80 bg-surface py-12 lg:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div className="border-l-4 border-brand-600 pl-3.5">
-              <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
-                MOU Training &amp; Company
-              </h2>
-              <p className="mt-1 text-sm text-zinc-500">
-                เครือข่ายสถานประกอบการและองค์กรพันธมิตรที่ร่วมพัฒนาการฝึกอบรมและทดสอบมาตรฐานฝีมือแรงงาน ({partners.length} แห่ง)
-              </p>
-            </div>
-            <ButtonLink href="/mou" variant="outline" size="sm" iconRight={<ArrowRight className="h-4 w-4" />}>
-              ดูรายชื่อทั้งหมด
-            </ButtonLink>
-          </div>
-        </div>
-
-        <MouMarquee partners={partners} />
-      </section>
-
-      {/* 4. ข่าวประชาสัมพันธ์และบทความ */}
-      <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div className="flex flex-col justify-between gap-3 border-b border-zinc-200/80 pb-5 sm:flex-row sm:items-end">
           <div className="border-l-4 border-brand-600 pl-3.5">
             <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
@@ -280,10 +260,11 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+        </div>
       </section>
 
-      {/* 5. คลังความรู้และศูนย์ดาวน์โหลด PDF */}
-      <section className="border-y border-zinc-200/80 bg-surface py-12 lg:py-16">
+      {/* 4. คลังความรู้และศูนย์ดาวน์โหลด PDF */}
+      <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-3 border-b border-zinc-200/80 pb-5 sm:flex-row sm:items-end">
             <div className="border-l-4 border-brand-600 pl-3.5">
@@ -337,8 +318,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. ข้อมูลสถานศึกษาและศูนย์ทดสอบ */}
-      <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      {/* 5. ข้อมูลสถานศึกษาและศูนย์ทดสอบ */}
+      <section className="mx-auto max-w-[1440px] px-4 pb-12 sm:px-6 lg:px-10 lg:pb-16">
         <div className="card overflow-hidden">
           <div className="grid lg:grid-cols-[1fr_1.15fr]">
             <div className="relative min-h-[280px] bg-ink-950">
@@ -384,6 +365,27 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 6. MOU Training & Company — Left-to-Right Running Logo Marquee (Bottom) */}
+      <section className="border-t border-zinc-200/80 bg-surface py-12 lg:py-14">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div className="border-l-4 border-brand-600 pl-3.5">
+              <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+                MOU Training &amp; Company
+              </h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                เครือข่ายสถานประกอบการและองค์กรพันธมิตรที่ร่วมพัฒนาการฝึกอบรมและทดสอบมาตรฐานฝีมือแรงงาน ({partners.length} แห่ง)
+              </p>
+            </div>
+            <ButtonLink href="/mou" variant="outline" size="sm" iconRight={<ArrowRight className="h-4 w-4" />}>
+              ดูรายชื่อทั้งหมด
+            </ButtonLink>
+          </div>
+        </div>
+
+        <MouMarquee partners={partners} />
       </section>
     </SiteShell>
   );
