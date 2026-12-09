@@ -81,7 +81,17 @@ function LoginForm() {
         <div className="absolute -bottom-48 right-0 h-[420px] w-[420px] rounded-full bg-brand-500/10 blur-[120px]" />
 
         <div className="relative flex flex-1 flex-col px-12 py-10 xl:px-16">
-          <Brand dark />
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" className="rounded-lg">
+              <Brand dark />
+            </Link>
+            <Link
+              href="/"
+              className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-300 transition hover:bg-white/10 hover:text-white"
+            >
+              กลับหน้าเว็บไซต์หลัก
+            </Link>
+          </div>
           <div className="my-auto max-w-lg py-12">
             <div className="eyebrow !text-brand-400">ศูนย์ฝึกอบรมและทดสอบมาตรฐานฝีมือแรงงาน</div>
             <h1 className="mt-4 font-display text-[2.5rem] font-semibold leading-[1.15] tracking-tight !text-white">

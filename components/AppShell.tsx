@@ -8,6 +8,7 @@ import {
   BookOpen,
   ClipboardCheck,
   FileStack,
+  Globe,
   GraduationCap,
   KeyRound,
   LayoutDashboard,
@@ -64,6 +65,12 @@ const NAV: Record<Role, NavGroup[]> = {
       items: [
         { label: 'หลักสูตร', href: '/admin/courses', icon: BookOpen, match: ['/admin/exams'] },
         { label: 'ผลคะแนนและส่งอนุมัติ', href: '/admin/results', icon: FileStack },
+      ],
+    },
+    {
+      title: 'เว็บไซต์ประชาสัมพันธ์',
+      items: [
+        { label: 'จัดการเว็บไซต์', href: '/admin/website', icon: Globe },
       ],
     },
     {
