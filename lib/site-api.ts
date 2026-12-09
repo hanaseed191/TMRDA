@@ -4,7 +4,7 @@
 // migrated WordPress defaults when 003_cms_profile.sql hasn't been run.
 // =====================================================================
 
-import { supabase } from './supabase/client';
+import { db as supabase } from './db';
 import {
   DEFAULT_COVERS,
   DEFAULT_DOCUMENTS,

@@ -3,7 +3,7 @@
 // No mock data: failures throw and are shown to the user via errorMessage().
 // =====================================================================
 
-import { supabase } from './supabase/client';
+import { db as supabase } from './db';
 import type {
   AnswerMap,
   ApprovalStatus,
@@ -197,7 +197,7 @@ export const users = {
 
 export function documentUrl(u: User | null | undefined, field: DocumentField): string | null {
   const v = u?.[field];
-  return v && /^https?:\/\//.test(v) ? v : null;
+  return v && (/^https?:\/\//.test(v) || v.startsWith('/')) ? v : null;
 }
 
 // ---------------------------------------------------------------------

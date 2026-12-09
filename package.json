@@ -10,13 +10,15 @@
     "keepalive": "node scripts/keepAlive.mjs",
     "test": "node --test tests/scoring.test.mjs",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "npx -y tsx tests/e2e/full-flow.ts"
+    "test:e2e": "npx -y tsx tests/e2e/full-flow.ts",
+    "sync:pg": "node scripts/sync-supabase-to-pg.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.6",
     "clsx": "^2.1.1",
     "lucide-react": "^0.453.0",
     "next": "^14.2.15",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sonner": "^1.5.0",
@@ -24,6 +26,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.17.1",
+    "@types/pg": "^8.23.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
